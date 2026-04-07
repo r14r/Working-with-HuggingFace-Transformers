@@ -28,6 +28,10 @@ def load_image_from_base64(data: str) -> Image.Image:
 
 
 def load_image_from_url(url: str) -> Image.Image:
+    from urllib.parse import urlparse
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"URL scheme '{parsed.scheme}' is not allowed; use http or https")
     response = requests.get(url, timeout=10)
     response.raise_for_status()
     return Image.open(io.BytesIO(response.content)).convert("RGB")
