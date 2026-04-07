@@ -1,0 +1,798 @@
+version: '3.8'
+
+services:
+  frontend:
+    image: hf-frontend
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    networks:
+      - hf-network
+
+  beginner-01:
+    image: hf-beginner-01
+    build:
+      context: ./01_beginner/01_sentiment_analysis/backend
+    ports:
+      - "8001:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-02:
+    image: hf-beginner-02
+    build:
+      context: ./01_beginner/02_named_entity_recognition/backend
+    ports:
+      - "8002:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-03:
+    image: hf-beginner-03
+    build:
+      context: ./01_beginner/03_question_answering/backend
+    ports:
+      - "8003:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-04:
+    image: hf-beginner-04
+    build:
+      context: ./01_beginner/04_text_generation/backend
+    ports:
+      - "8004:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-05:
+    image: hf-beginner-05
+    build:
+      context: ./01_beginner/05_text_summarization/backend
+    ports:
+      - "8005:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-06:
+    image: hf-beginner-06
+    build:
+      context: ./01_beginner/06_translation/backend
+    ports:
+      - "8006:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-07:
+    image: hf-beginner-07
+    build:
+      context: ./01_beginner/07_fill_mask/backend
+    ports:
+      - "8007:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-08:
+    image: hf-beginner-08
+    build:
+      context: ./01_beginner/08_zero_shot_classification/backend
+    ports:
+      - "8008:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-09:
+    image: hf-beginner-09
+    build:
+      context: ./01_beginner/09_feature_extraction/backend
+    ports:
+      - "8009:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-10:
+    image: hf-beginner-10
+    build:
+      context: ./01_beginner/10_token_classification/backend
+    ports:
+      - "8010:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-11:
+    image: hf-beginner-11
+    build:
+      context: ./01_beginner/11_text2text_generation/backend
+    ports:
+      - "8011:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-12:
+    image: hf-beginner-12
+    build:
+      context: ./01_beginner/12_language_detection/backend
+    ports:
+      - "8012:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-13:
+    image: hf-beginner-13
+    build:
+      context: ./01_beginner/13_sentence_similarity/backend
+    ports:
+      - "8013:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-14:
+    image: hf-beginner-14
+    build:
+      context: ./01_beginner/14_image_classification/backend
+    ports:
+      - "8014:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-15:
+    image: hf-beginner-15
+    build:
+      context: ./01_beginner/15_object_detection/backend
+    ports:
+      - "8015:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-16:
+    image: hf-beginner-16
+    build:
+      context: ./01_beginner/16_image_segmentation/backend
+    ports:
+      - "8016:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-17:
+    image: hf-beginner-17
+    build:
+      context: ./01_beginner/17_visual_question_answering/backend
+    ports:
+      - "8017:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-18:
+    image: hf-beginner-18
+    build:
+      context: ./01_beginner/18_document_qa/backend
+    ports:
+      - "8018:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-19:
+    image: hf-beginner-19
+    build:
+      context: ./01_beginner/19_table_qa/backend
+    ports:
+      - "8019:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  beginner-20:
+    image: hf-beginner-20
+    build:
+      context: ./01_beginner/20_conversational_ai/backend
+    ports:
+      - "8020:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-01:
+    image: hf-advanced-01
+    build:
+      context: ./02_advanced/01_custom_ner_training/backend
+    ports:
+      - "8021:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-02:
+    image: hf-advanced-02
+    build:
+      context: ./02_advanced/02_semantic_search/backend
+    ports:
+      - "8022:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-03:
+    image: hf-advanced-03
+    build:
+      context: ./02_advanced/03_code_generation/backend
+    ports:
+      - "8023:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-04:
+    image: hf-advanced-04
+    build:
+      context: ./02_advanced/04_multi_label_classification/backend
+    ports:
+      - "8024:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-05:
+    image: hf-advanced-05
+    build:
+      context: ./02_advanced/05_text_ranking/backend
+    ports:
+      - "8025:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-06:
+    image: hf-advanced-06
+    build:
+      context: ./02_advanced/06_speech_recognition/backend
+    ports:
+      - "8026:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-07:
+    image: hf-advanced-07
+    build:
+      context: ./02_advanced/07_text_to_speech/backend
+    ports:
+      - "8027:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-08:
+    image: hf-advanced-08
+    build:
+      context: ./02_advanced/08_image_captioning/backend
+    ports:
+      - "8028:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-09:
+    image: hf-advanced-09
+    build:
+      context: ./02_advanced/09_video_classification/backend
+    ports:
+      - "8029:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-10:
+    image: hf-advanced-10
+    build:
+      context: ./02_advanced/10_depth_estimation/backend
+    ports:
+      - "8030:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-11:
+    image: hf-advanced-11
+    build:
+      context: ./02_advanced/11_table_extraction/backend
+    ports:
+      - "8031:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-12:
+    image: hf-advanced-12
+    build:
+      context: ./02_advanced/12_cross_lingual_transfer/backend
+    ports:
+      - "8032:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-13:
+    image: hf-advanced-13
+    build:
+      context: ./02_advanced/13_abstractive_summarization/backend
+    ports:
+      - "8033:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-14:
+    image: hf-advanced-14
+    build:
+      context: ./02_advanced/14_extractive_summarization/backend
+    ports:
+      - "8034:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-15:
+    image: hf-advanced-15
+    build:
+      context: ./02_advanced/15_multilingual_qa/backend
+    ports:
+      - "8035:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-16:
+    image: hf-advanced-16
+    build:
+      context: ./02_advanced/16_document_embedding/backend
+    ports:
+      - "8036:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-17:
+    image: hf-advanced-17
+    build:
+      context: ./02_advanced/17_image_similarity/backend
+    ports:
+      - "8037:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-18:
+    image: hf-advanced-18
+    build:
+      context: ./02_advanced/18_audio_classification/backend
+    ports:
+      - "8038:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-19:
+    image: hf-advanced-19
+    build:
+      context: ./02_advanced/19_pose_estimation/backend
+    ports:
+      - "8039:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  advanced-20:
+    image: hf-advanced-20
+    build:
+      context: ./02_advanced/20_multimodal_classification/backend
+    ports:
+      - "8040:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-01:
+    image: hf-expert-01
+    build:
+      context: ./03_expert/01_rag_pipeline/backend
+    ports:
+      - "8041:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-02:
+    image: hf-expert-02
+    build:
+      context: ./03_expert/02_peft_lora_finetuning/backend
+    ports:
+      - "8042:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-03:
+    image: hf-expert-03
+    build:
+      context: ./03_expert/03_knowledge_distillation/backend
+    ports:
+      - "8043:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-04:
+    image: hf-expert-04
+    build:
+      context: ./03_expert/04_quantization/backend
+    ports:
+      - "8044:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-05:
+    image: hf-expert-05
+    build:
+      context: ./03_expert/05_rlhf_pipeline/backend
+    ports:
+      - "8045:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-06:
+    image: hf-expert-06
+    build:
+      context: ./03_expert/06_multi_agent_llm/backend
+    ports:
+      - "8046:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-07:
+    image: hf-expert-07
+    build:
+      context: ./03_expert/07_distributed_training/backend
+    ports:
+      - "8047:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-08:
+    image: hf-expert-08
+    build:
+      context: ./03_expert/08_model_serving_triton/backend
+    ports:
+      - "8048:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-09:
+    image: hf-expert-09
+    build:
+      context: ./03_expert/09_document_understanding_layoutlm/backend
+    ports:
+      - "8049:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-10:
+    image: hf-expert-10
+    build:
+      context: ./03_expert/10_code_intelligence/backend
+    ports:
+      - "8050:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-11:
+    image: hf-expert-11
+    build:
+      context: ./03_expert/11_medical_ner/backend
+    ports:
+      - "8051:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-12:
+    image: hf-expert-12
+    build:
+      context: ./03_expert/12_text_to_image/backend
+    ports:
+      - "8052:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-13:
+    image: hf-expert-13
+    build:
+      context: ./03_expert/13_video_understanding/backend
+    ports:
+      - "8053:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-14:
+    image: hf-expert-14
+    build:
+      context: ./03_expert/14_speaker_diarization/backend
+    ports:
+      - "8054:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-15:
+    image: hf-expert-15
+    build:
+      context: ./03_expert/15_protein_structure/backend
+    ports:
+      - "8055:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-16:
+    image: hf-expert-16
+    build:
+      context: ./03_expert/16_time_series_forecasting/backend
+    ports:
+      - "8056:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-17:
+    image: hf-expert-17
+    build:
+      context: ./03_expert/17_custom_model_architecture/backend
+    ports:
+      - "8057:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-18:
+    image: hf-expert-18
+    build:
+      context: ./03_expert/18_ml_pipeline_mlflow/backend
+    ports:
+      - "8058:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-19:
+    image: hf-expert-19
+    build:
+      context: ./03_expert/19_multimodal_generation/backend
+    ports:
+      - "8059:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+  expert-20:
+    image: hf-expert-20
+    build:
+      context: ./03_expert/20_production_rag_redis/backend
+    ports:
+      - "8060:8000"
+    environment:
+      - MODEL_CACHE=/models
+    volumes:
+      - hf-models:/models
+    networks:
+      - hf-network
+
+networks:
+  hf-network:
+    driver: bridge
+
+volumes:
+  hf-models:
