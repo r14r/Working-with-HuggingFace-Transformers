@@ -146,7 +146,6 @@ import Tag from 'primevue/tag'
 import Chip from 'primevue/chip'
 import ProgressBar from 'primevue/progressbar'
 import Message from 'primevue/message'
-import Transition from 'vue'
 
 const API_BASE = 'http://localhost:8001'
 
